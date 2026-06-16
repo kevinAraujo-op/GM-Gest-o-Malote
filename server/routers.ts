@@ -300,6 +300,22 @@ export const appRouter = router({
       return await getShipmentByQrCode(input.qrCode);
     }),
 
+    list: protectedProcedure
+      .input(z.object({ limit: z.number().default(50), offset: z.number().default(0) }).optional())
+      .query(async ({ input, ctx }) => {
+        const params = input || { limit: 50, offset: 0 };
+        if (ctx.user.role === "solicitante") {
+          return await getShipmentsByRequesterId(ctx.user.id, params.limit, params.offset);
+        } else if (ctx.user.role === "admin") {
+          const allShipments = await getShipmentsByStatus("solicitacao_criada", 1000, 0);
+          return allShipments;
+        } else if (ctx.user.role === "destinatario") {
+          const allShipments = await getShipmentsByStatus("solicitacao_criada", 1000, 0);
+          return allShipments.filter((s: any) => s.recipientEmail === ctx.user.email);
+        }
+        return [];
+      }),
+
     listByRequester: protectedProcedure
       .input(z.object({ limit: z.number().default(50), offset: z.number().default(0) }))
       .query(async ({ input, ctx }) => {

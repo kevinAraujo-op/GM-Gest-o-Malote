@@ -1,12 +1,12 @@
 # Malote Interno - TODO List
 
 ## Phase 1: Foundation & Authentication
-- [ ] Database schema design (users, units, shipments, audit logs, SLA rules)
-- [ ] User authentication and RBAC implementation (Solicitante, Motorista, Destinatário, Admin)
-- [ ] Role-based access control middleware
-- [ ] User management procedures (create, update, list, delete)
-- [ ] Unit/Branch management (CRUD operations)
-- [ ] Design system and global styling (elegant, sophisticated theme)
+- [x] Database schema design (users, units, shipments, audit logs, SLA rules)
+- [ ] User authentication and RBAC implementation (Solicitante, Motorista, Destinatário, Admin) - OAuth scaffolded, need role-specific pages
+- [ ] Role-based access control middleware - inline checks exist, need dedicated middleware
+- [ ] User management procedures (create, update, list, delete) - need CRUD procedures
+- [ ] Unit/Branch management (CRUD operations) - list exists, need full CRUD
+- [x] Design system and global styling (elegant, sophisticated theme)
 
 ## Phase 2: Core Shipment Management
 - [ ] Shipment creation form (solicitante profile)
